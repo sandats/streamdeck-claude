@@ -1,0 +1,150 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.sandats.claude-code",
+  "Name": "Claude Code",
+  "Version": "0.3.0.0",
+  "Author": "sandats",
+  "Description": "Claude Code の許可確認・モデル切替・コスト/キャッシュ表示を Stream Deck で",
+  "Icon": "imgs/plugin",
+  "CategoryIcon": "imgs/plugin",
+  "Category": "Claude Code",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24",
+    "Debug": "disabled"
+  },
+  "Profiles": [
+    {
+      "Name": "profiles/Claude",
+      "DeviceType": 9,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.sandats.claude-code.yes",
+      "Name": "Yes（許可）",
+      "Tooltip": "保留中の許可リクエストを承認",
+      "Icon": "imgs/yes",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/yes",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.sandats.claude-code.no",
+      "Name": "No（拒否）",
+      "Tooltip": "保留中の許可リクエストを拒否",
+      "Icon": "imgs/no",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/no",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.sandats.claude-code.info",
+      "Name": "Info（内容表示）",
+      "Tooltip": "リクエスト内容を表示。押すとターミナルでの回答に切り替え",
+      "Icon": "imgs/info",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/info",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.sandats.claude-code.model",
+      "Name": "Model（モデル切替）",
+      "Tooltip": "現在のモデルを表示。押すとターミナルに /model を入力して切り替え",
+      "Icon": "imgs/model",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/model",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/model.html"
+    },
+    {
+      "UUID": "com.sandats.claude-code.cost",
+      "Name": "Cost（コスト）",
+      "Tooltip": "セッションの累計コストと経過時間",
+      "Icon": "imgs/cost",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/cost",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.sandats.claude-code.cache",
+      "Name": "Cache（キャッシュ）",
+      "Tooltip": "直近ターンのキャッシュヒット率と読み/書きトークン数",
+      "Icon": "imgs/cache",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/cache",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.sandats.claude-code.context",
+      "Name": "Context（コンテキスト・利用枠）",
+      "Tooltip": "コンテキスト使用率と 5h / 7d 利用枠",
+      "Icon": "imgs/context",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/context",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "URL": "https://github.com/sandats/streamdeck-claude"
+}

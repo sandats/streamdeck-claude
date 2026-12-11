@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; font-size: 12px; color: #ccc; background: transparent; margin: 8px 12px; }
+  label { display: block; margin-bottom: 4px; }
+  select { width: 100%; padding: 4px; background: #3d3d3d; color: #eee; border: 1px solid #555; border-radius: 3px; }
+  p { color: #999; line-height: 1.5; }
+  label.check { margin-top: 12px; display: flex; align-items: center; gap: 6px; }
+  p.warn { color: #d9a557; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <label for="alias">切り替え先モデル</label>
+  <select id="alias">
+    <option value="">（巡回）現在のモデルを表示し、押すたびに次へ</option>
+    <option value="opus">opus</option>
+    <option value="sonnet">sonnet</option>
+    <option value="haiku">haiku</option>
+    <option value="fable">fable</option>
+    <option value="opusplan">opusplan</option>
+    <option value="default">default</option>
+    <option value="opus[1m]">opus[1m]</option>
+    <option value="sonnet[1m]">sonnet[1m]</option>
+  </select>
+  <label class="check"><input type="checkbox" id="allowEditors"> VS Code / Cursor でも入力する</label>
+  <p class="warn">開発コンテナーなど VS Code の統合ターミナルで Claude Code を使う場合に有効にします。フォーカスがエディターにあるとファイルに貼り付けられるので、ターミナルをクリックしてから押してください。</p>
+  <p>押すと最前面のターミナルに <code>/model &lt;alias&gt;</code> を貼り付けて Enter します。初回は Stream Deck にアクセシビリティ権限が必要です。</p>
+<script>
+  let ws, uuid;
+  // Stream Deck から呼ばれる
+  function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+    uuid = inUUID;
+    const settings = (JSON.parse(actionInfo).payload || {}).settings || {};
+    const sel = document.getElementById("alias");
+    const editors = document.getElementById("allowEditors");
+    sel.value = settings.alias || "";
+    editors.checked = !!settings.allowEditors;
+    ws = new WebSocket("ws://127.0.0.1:" + port);
+    ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+    // setSettings は設定全体を置き換えるので、毎回すべての値を送る
+    const save = () => ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: { alias: sel.value, allowEditors: editors.checked } }));
+    sel.addEventListener("change", save);
+    editors.addEventListener("change", save);
+  }
+</script>
+</body>
+</html>
